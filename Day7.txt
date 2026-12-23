@@ -1,0 +1,207 @@
+32. import java.util.ArrayList;
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        ArrayList lst=new ArrayList();
+        System.out.print("Enter no:");
+        int no=sc.nextInt();
+        for(int i=1;i<=no;i++){
+        System.out.println("Enter Elements"+i+":");
+        Ist.add(sc.next());
+        }
+        for(Object o:Ist)
+            System.out.println(o.toString());
+        
+    }
+}
+
+33. import java.util.HashSet;
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        HashSet Ist=new HashSet();
+        System.out.print("Enter no:");
+        int no=sc.nextInt();
+        for(int i=1;i<=no;i++){
+        System.out.println("Enter Elements"+i+":");
+        Ist.add(sc.next());
+        }
+        for(Object o:Ist)
+            System.out.println(o.toString());
+        
+    }
+}
+
+34.import java.util.ArrayList;
+import java.util.Scanner;
+import java.util.List;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+    ArrayList<Integer> Ist=new ArrayList<>();
+        System.out.print("Enter no:");
+        int no=sc.nextInt();
+        for(int i=1;i<=no;i++){
+        System.out.println("Enter Elements"+i+":");
+        Ist.add(sc.nextInt());
+        }
+        sc.nextInt();
+         ArrayList<String> Ist1=new ArrayList<>();
+        System.out.print("Enter no:");
+        sc.nextInt();
+        for(int i=1;i<=no;i++){
+        System.out.println("Enter Elements"+i+":");
+        Ist1.add(sc.next());
+        }
+        List obj=new ArrayList();
+        obj.add(Ist);
+        obj.add(Ist1);
+        for(Object o:obj)
+            System.out.println(o.toString());
+        
+    }
+}
+
+35.import java.util.ArrayList;
+import java.util.Scanner;
+import java.util.List;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int no=sc.nextInt();
+         ArrayList<String> Ist1=new ArrayList<>();
+        for(int i=1;i<=no;i++){
+        System.out.println("Enter Elements"+i+":");
+        Ist1.add(sc.next());
+        }
+        System.out.println("Student List:",+Ist1);
+        System.out.println("Enter Name to remove:");
+        Ist1.remove(sc.nextLine());
+         System.out.println("List after removed students:"+Ist1);
+        Collections.sort(Ist1);
+        System.out.println("List after sorted students:"+Ist1);
+        Collections.reverse(Ist1);
+        System.out.println("List after reversed students:"+Ist1);
+        System.out.println("Total students:"+Ist1.size());
+         System.out.println("Enter index to get student:");
+        int idx=sc.nexInt();
+        System.out.println("Searched student:"Ist1.get(idx));
+        
+    }
+}
+
+36.import java.util.ArrayList;
+import java.util.Scanner;
+import java.util.Collections;
+import java.util.Arrays;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        String[] s={"kk","uu","aa","ee"};
+         ArrayList<String> Ist=new ArrayList<>(Arrays.asList(s));
+       Collections.sort(Ist);
+        System.out.println("List after Shuffle:"+Ist);
+        Collections.reverse(Ist);
+        System.out.println("List after sorted:"+Ist);
+            }
+            }
+
+37.import java.util.ArrayList;
+import java.util.Scanner;
+import java.util.Collections;
+import java.util.Arrays;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        ArrayList<String>Ist=new ArrayList<>();
+        Ist.add("aa");
+        Ist.add("bb");
+        Ist.add("dd");
+        Ist.add("yy");
+        String[] arr=new String[Ist.size()];
+        Ist.toArray(arr);
+        String[] s={"kk","uu","aa","ee"};
+         for(String a:arr)
+        System.out.println("Name:"+a);
+            }
+            }
+
+38.import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+         Scanner sc=new Scanner(System.in);
+        
+         List<String> csbs=new ArrayList<>();
+        csbs.add("dhanushree");
+        csbs.add("shaniya");
+        csbs.add("harini");
+        
+        List<String> ece=new ArrayList<>();
+        ece.add("danushree");
+        ece.add("dhayasri");
+        ece.add("varshini");
+        ece.add("kanika");
+        System.out.println("CSBS List:"+csbs);
+         System.out.println("ECE List:"+ece);
+        List<List<String>> dept=new ArrayList<>();
+        
+        dept.add(csbs);
+        dept.add(ece);
+        System.out.println("All list:"+dept);
+    }
+}
+
+39.import java.util.LinkedList;
+import java.util.List;
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+         Scanner sc=new Scanner(System.in);
+        
+         LinkedList<String> stu=new LinkedList<>();
+        stu.add("dhanushree");
+        stu.add("shaniya");
+        stu.add("harini");
+        stu.add("danushree");
+        stu.add("dhayasri");
+        System.out.println("All list:"+stu);
+        stu.addFirst("kanika");
+        stu.addLast("varshini");
+         System.out.println("All list:"+stu);
+    }
+}
+
+40.import java.util.LinkedList;
+import java.util.HashSet;
+import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        LinkedList<String> stu = new LinkedList<>();
+
+        stu.add("danushree");
+        stu.add("shaniya");
+        stu.add("harini");
+        stu.add("danushree");
+        stu.add("dhayasri");
+
+        System.out.println("All list: " + stu);
+
+        HashSet<String> set = new HashSet<>(stu);
+
+        LinkedList<String> result = new LinkedList<>(set);
+
+        System.out.println("HashSet: " + set);
+
+        System.out.println("Unique Elements: " + result);
+
+        sc.close();
+    }
+}

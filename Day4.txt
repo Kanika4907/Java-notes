@@ -1,0 +1,190 @@
+18.pascals triangle
+import java.util.Scanner;
+class Prg1{
+    public static void main(String args[]){
+        Scanner sc=new Scanner(System.in);
+        System.out.print("Enter No:");
+        int no=sc.nextInt();
+        int c=1;
+        for(int i=0;i<=no;i++){
+            for(int s=0;s<no-i;s++){
+                System.out.print(" ");
+            }
+            for(int j=0;j<=i;j++){
+                if(j==0){
+                    c=1;
+                }
+                else{
+                    c=c*(i-j+1)/j;}
+                System.out.print(c +" ");
+            }
+            System.out.println();
+        }
+    }
+}
+
+19.array
+import java.util.Scanner;
+class Prg1{
+    public static void main(String args[]){
+        Scanner sc=new Scanner(System.in);
+        System.out.print("Enter No:");
+        int no=sc.nextInt();
+        int a=1;
+        int arr[][]=new int[no][no];
+        for(int i=0;i<no;i++){
+        for(int j=0;j<no;j++){
+            arr[i][j]=a++;
+            System.out.print(arr[i][j]+ " ");
+        }
+            System.out.println(" ");
+    }
+    }
+} 
+
+20.matrix
+import java.util.Scanner;
+class Prg1{
+    public static void main(String args[]){
+        Scanner sc=new Scanner(System.in);
+        System.out.print("Enter No:");
+        int no=sc.nextInt();
+        int a=1;
+        int arr[][][]=new int[no][no][no];
+        for(int m=0;m<no;m++){
+            System.out.println("Matrix:"+m);
+        for(int i=0;i<no;i++){
+        for(int j=0;j<no;j++){
+            arr[m][i][j]=a++;
+            System.out.print(arr[m][i][j]+ " ");
+        }
+            System.out.println();
+    }
+            System.out.println("\n");
+    }
+} 
+}
+
+21.adding array
+import java.util.Scanner;
+class Prg1{
+    public static void main(String args[]){
+        Scanner sc=new Scanner(System.in);
+        System.out.print("Enter No:");
+        int no=sc.nextInt();
+        int a=1;
+        int arr1[][][]=new int[no][no][no];
+        int arr2[][][]=new int[no][no][no];
+        int arr3[][][]=new int[no][no][no];
+        for(int m=0;m<no;m++){
+            System.out.println("Matrix:"+m);
+        for(int i=0;i<no;i++){
+        for(int j=0;j<no;j++){
+            arr1[m][i][j]=a;
+             arr2[m][i][j]=arr1[m][i][j];
+             arr3[m][i][j]=arr2[m][i][j]+arr1[m][i][j];
+            System.out.print(arr3[m][i][j]+ " ");
+            a=a+10;
+        }
+            System.out.println();
+    }
+            System.out.println("\n");
+    
+        }
+} 
+}
+
+22.java space
+import java.util.Scanner;
+class Prg1{
+    public static void main(String args[]){
+        Scanner sc=new Scanner(System.in);
+       System.out.print("Enter No:");
+        int no=sc.nextInt();
+        int a;
+        int arr[][]=new int[no][];
+        for(int i=0;i<no;i++){
+            System.out.print("Enter col " +i+"size:");
+            arr[i]=new int[sc.nextInt()];}
+        for(int i=0;i<no;i++){
+            a=101;
+            for(int j=0;j
+<arr[i].length;j++)
+        {
+            arr[i][j]=a++;
+            System.out.print(arr[i][j]+ " ");
+        }
+            System.out.println(" ");
+    }
+    }
+} 
+
+23.import java.util.Scanner;
+class Prg1{
+    public static void main(String args[]){
+    int d1[]={101,102,103,104,105,106,107,108,109,110};
+        int d2[]={101,102,103,104,105};
+        int d3[]={101,102,103};
+        int twodim[][]={d1,d2,d3};
+        for(int i=0;i<twodim.length;i++){
+            for(int j=0;j<twodim[i].length;j++)
+        {
+            System.out.print(twodim[i][j]+ " ");
+        }
+            System.out.println();
+    }
+    }
+} 
+
+
+24.SPIRAL MATRIX
+import java.util.Scanner;
+class prg1{
+  public static void main(String args[]){
+    Scanner sc=new Scanner(System.in);
+    System.out.print("Enter no;");
+    int n=sc.nextInt();
+    int matrix[][]=new int[n][n];
+    int r,c,num=1,pp=1;
+    for(r=0;r<(n+1)/2;r++)//row
+    {
+    for(c=r;c<n-r;c++)//fill top rows
+    {
+        matrix[r][c]=num++;
+      }
+     for(c=r+1;c<n-r;c++)//fill last  columns
+     {
+        matrix[c][n-r-1]=num++;
+      }
+      for(c=n-r-2;c>=r;c--)//fill last rows
+     {
+        matrix[n-r-1][c]=num++;
+      }
+       for(c=n-r-2;c>r;c--)//fill first cols
+     {
+        matrix[c][r]=num++;
+      }
+    }
+    System.out.println("(0,0)");
+    for(int i=0;i<n;i++)
+    {
+      for(int j=0;j<n;j++) 
+      {
+        if(matrix[i][j]%11==0)
+        {
+          pp++;
+        System.out.print("("+i+","+j+")");
+        }
+      }
+    }
+  System.out.println("Total Powerpoints:"+pp);
+  for(int i=0;i<n;i++) 
+{
+  for(int j=0;j<n;j++)
+  {
+    System.out.print(matrix[i][j]+"\t");
+  }
+      System.out.println("\n");
+ }
+  }
+}

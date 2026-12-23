@@ -1,0 +1,435 @@
+1. Abstract class
+
+abstract class Emp {
+    void display() {
+        System.out.println("From method");
+    }
+}
+
+class Manager extends Emp {
+}
+
+public class Main {
+    public static void main(String args[]) {
+        Manager e = new Manager();
+        e.display();
+    }
+}
+-------------------------------
+output
+From Method
+2. Abstract class to final class
+
+final class Emp {
+    void display() {
+        System.out.println("From method");
+    }
+}
+
+class Manager {
+}
+
+public class Main {
+    public static void main(String args[]) {
+        Emp e = new Emp();
+        e.display();
+    }
+}
+----------------------
+output
+From Method
+
+3. singleton 
+
+class Emp {
+
+    private static Emp e = new Emp();
+
+    private Emp() {
+    }
+
+    public static Emp getReference() {
+        System.out.println("Reference: " + e);
+        return e;
+    }
+
+    public static void method(String dept) {
+        System.out.println("Method for singleton-Dept: " + dept);
+    }
+}
+
+public class Main {
+    public static void main(String args[]) {
+
+        Emp e = Emp.getReference();
+        e.method("Sales Dept");
+
+        Emp e1 = Emp.getReference();
+        e1.method("Purchase Dept");
+    }
+}
+--------------------------------------
+output
+Reference: Emp@2a139a55
+Method for singleton-Dept: Sales Dept
+Reference: Emp@2a139a55
+Method for singleton-Dept: Purchase Dept
+
+4. Anonymous class
+class Emp
+    {
+        void method()
+        {
+            System.out.println(" From Anonymous Class");
+        }
+    }
+public class Main
+    {
+        public static void main(String[] args)
+        {
+            new Emp().method();
+        }
+    }
+--------------------------------
+5 Nested class
+
+class dept {
+
+    private class Stu {
+        public void print() {
+            System.out.println("Student details");
+        }
+    }
+
+    void display_stu() {
+        Stu s = new Stu();
+        s.print();
+    }
+}
+
+public class Main {
+    public static void main(String args[]) {
+
+        dept d = new dept();
+        d.display_stu();
+    }
+}
+----------------
+output
+Student details
+
+6.Static class
+
+class dept {
+    private static String msg = "Static msg";
+    private String msg1 = "Non Static msg";
+
+    public static class Manager {
+        public void printMessage() {
+            System.out.println(msg + " from Manager");
+        }
+    }
+
+    public class Emp {
+        public void display() {
+            System.out.println(msg + " from Emp");
+            System.out.println(msg1 + " from Emp");
+        }
+    }
+}
+
+class Main {
+    public static void main(String args[]) {
+
+        dept.Manager m = new dept.Manager();
+        m.printMessage();
+
+        dept d = new dept();
+        dept.Emp e = d.new Emp();
+        e.display();
+    }
+}
+---------------------------------------
+output
+Static msg from Manager
+Static msg from Emp
+Non Static msg from Emp
+
+7.Final variable
+lass Main
+    {
+        public static void main(String args[])
+        {
+             int  a;
+            a=5;
+            System.out.println("a is:" +a);
+            a=100;
+            System.out.println("a is:" +a);
+            
+        }
+    }
+------------------------
+output
+a is:5
+a is:100
+
+8. User defined Package 
+
+package zoho;
+class Tech
+    {
+        public void display()
+        {
+            System.out.println("Java lang");
+            System.out.println("Python lang");
+            
+        }
+        public static void main(String args[])
+        {
+            Tech t=new Tech();
+            t.display();
+        }
+    }
+------------------------------
+output
+Java lang
+Python lang
+9 Access specifier 
+
+class A {
+    int def1 = 100;
+    private int pri1 = 100;
+    protected int pro1 = 100;
+    public int pub1 = 100;
+
+    void displayA() {
+        System.out.println("Default: " + def1);
+        System.out.println("Private: " + pri1);
+        System.out.println("Protected: " + pro1);
+        System.out.println("Public: " + pub1);
+    }
+}
+
+class B extends A {
+    void displayB() {
+        System.out.println("Default: " + def1);
+        System.out.println("Protected: " + pro1);
+        System.out.println("Public: " + pub1);
+    }
+}
+
+public class Main {
+    public static void main(String args[]) {
+        A a = new A();
+        a.displayA();
+
+        B b = new B();
+        b.displayB();
+    }
+}
+------------------------
+output
+Default: 100
+Private: 100
+Protected: 100
+Public: 100
+Default: 100
+Protected: 100
+Public: 100
+
+10.Access specifier 2
+
+// Parent class in the same package
+class A {
+    int def1 = 10;             // Default
+    private int pri1 = 20;     // Private
+    protected int pro1 = 30;   // Protected
+    public int pub1 = 40;      // Public
+
+    void displayA() {
+        System.out.println("Default : " + def1);
+        System.out.println("Private : " + pri1);
+        System.out.println("Protected : " + pro1);
+        System.out.println("Public : " + pub1);
+    }
+}
+
+// Same package sub class
+class B extends A {
+    void displayB() {
+        System.out.println("Default : " + def1);
+        // System.out.println("Private : " + pri1); // Error
+        System.out.println("Protected : " + pro1);
+        System.out.println("Public : " + pub1);
+    }
+}
+
+// Same package non sub class
+class C {
+    void displayC() {
+        A obja = new A();
+        System.out.println("Default : " + obja.def1);
+        // System.out.println("Private : " + obja.pri1); // Error
+        System.out.println("Protected : " + obja.pro1);
+        System.out.println("Public : " + obja.pub1);
+    }
+}
+
+// Main class
+class Main {
+    public static void main(String args[]) {
+        System.out.println("------ A Class ---------");
+        A a = new A();
+        a.displayA();
+
+        System.out.println("------ B Class ---------");
+        B b = new B();
+        b.displayB();
+
+        System.out.println("------ C Class ---------");
+        C c = new C();
+        c.displayC();
+    }
+}
+--------------------------
+output
+------ A Class ---------
+Default : 10
+Private : 20
+Protected : 30
+Public : 40
+------ B Class ---------
+Default : 10
+Protected : 30
+Public : 40
+------ C Class ---------
+Default : 10
+Protected : 30
+Public : 40
+
+11.getter/setter method
+
+class Student {
+    private String name;
+    private int age;
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
+    }
+}
+
+public class Main {
+    public static void main(String args[]) {
+        Student s = new Student();
+
+        s.setName("Kanika");
+        s.setAge(20);
+
+        System.out.println("Name is :" + s.getName());
+        System.out.println("Age is :" + s.getAge());
+    }
+}
+-----------------------------
+output
+Name is :Kanika
+Age is :20
+
+12.Getter/setter for more names
+
+class Student {
+    private String [] name;
+    private int age;
+
+    public String[] getName() {
+        return name;
+    }
+
+    public void setName(String[] name) {
+        this.name = name;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
+    }
+}
+
+public class Main {
+    public static void main(String args[]) {
+        Student s = new Student();
+        String[] arr={"Kanika","Gomathi","Kumar"};
+        s.setName(arr);
+        s.setAge(20);
+        for(String n:s.getName()){
+        System.out.println("Name is :" +n);
+        } 
+        System.out.println("Age is :" + s.getAge());
+    }
+}
+---------------------------------
+output
+Name is :Kanika
+Name is :Gomathi
+Name is :Kumar
+Age is :20
+--------------------------------
+Roman letters
+
+Letter	Value
+I	1
+V	5
+X	10
+L	50
+C	100
+D	500
+M	1,000
+
+13.roman to integer
+
+import java.util.HashMap;
+
+class Main {
+    public static void main(String args[]) {
+String s="III";
+        HashMap<Character,Integer> map=new HashMap<>();
+        map.put('I',1);
+        map.put('V',5);
+        map.put('X',10);
+        map.put('L',50);
+        map.put('C',100);
+        map.put('D',500);
+        map.put('M',1000);
+        int res=0;
+        for(int i=0;i<s.length();i++)
+        {
+            int curr=map.get(s.charAt(i));
+            if(i+1<s.length() && curr<map.get(s.charAt(i+1)))
+            {
+                res=res-curr;
+            }
+            else
+            {
+                res=res+curr;
+            }
+        }
+        System.out.println( res);
+    }
+}
+-------------------------
+output
+3

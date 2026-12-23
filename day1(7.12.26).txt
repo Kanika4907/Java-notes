@@ -1,0 +1,1092 @@
+DAY 1(7.12.26)
+*************
+
+
+ex 1-swaping three numbers
+--------------------------
+#include <stdio.h>
+
+int main()
+{
+    int a,b,c;
+    printf("enter values for a ,b,c : ");
+    scanf("%d%d%d",&a,&b,&c);
+    a=b;
+    b=c-a;
+    c=a+b;
+    
+    printf("after swaping : %d %d %d",a,b,c);
+    return 0;
+}
+
+_____________________________________________________________________________________________________________
+
+ex-2-swaping two numbers
+-------------------
+#include <stdio.h>
+
+int main()
+{
+    int a,b;
+    printf("enter values for a ,b : ");
+    scanf("%d%d",&a,&b);
+    a=a+b;
+    b=a-b;
+    a=a-b;
+    
+    printf("after swaping : %d %d ",a,b);
+    return 0;
+}
+
+___________________________________________________________________________________________________________________
+
+1.add two integer in leetcode(2235)
+---------------------------------
+
+class Solution {
+    public int sum(int num1, int num2) {
+        return num1+num2;
+        
+    }
+}
+__________________________________________________________________________________________________________--
+
+ex-3(operators)
+---------------
+class Main {
+    public static void main(String[] args) 
+    {
+        int a=5;
+        int b;
+        System.out.println("a is: "+a);
+        b=a++;
+        System.out.println("a is:"+a);
+        System.out.println("b is:"+b);
+        b=++a;
+        System.out.println("a is:"+a);
+        System.out.println("b is:"+b);
+        b=a--;
+        System.out.println("a is:"+a);
+        System.out.println("b is:"+b);
+        b=--a;
+        System.out.println("a is:"+a);
+        System.out.println("b is:"+b);
+        
+    }
+}
+
+_________________________________________________________________________________________________
+
+ex -4-(area)
+----------
+import java.util.Scanner;
+class Main
+    {
+        public static void main(String[]args)
+        {
+            Scanner sc=new Scanner(System.in);
+            System.out.println("enter radius: ");
+            int r=sc.nextInt();
+            float pi=3.144f;
+            float area=pi*r*r;
+            System.out.println("area is:"+area);
+        }
+    }
+_________________________________________________________________________________________________
+
+
+2.leetcode temperature(2469)
+--------------------------
+class Solution {
+    public double[] convertTemperature(double celsius) {
+        double Kelvin = celsius+273.15;
+        double Fahrenheit=celsius*1.80+32.00;
+        return new double[]{Kelvin,Fahrenheit};
+    }
+}
+
+___________________________________________________________________________________________________________________
+
+bitwise example 5
+---------------
+import java.util.Scanner;
+class Main
+    {
+        public static void main(String[]args)
+        {
+            int a=60;/*0011 1100*/
+            int b=13;/*0000 1101*/
+            int c;
+            c=a&b;
+            System.out.println("ans is : "+c);
+            c=a|b;
+            System.out.println("ans is : "+c);
+            c=a^b;
+            System.out.println("ans is : "+c);
+            c=~a;
+            System.out.println("ans is : "+c);
+        
+            
+        }
+ }
+
+
+________________________________________________________________________________________________
+
+3.leetcode power of two number (231)
+------------------------------------
+
+
+class Solution {
+    public boolean isPowerOfTwo(int n) {
+        return n>0 && (n&(n-1))==0;
+    }
+}
+#########################################################################################################################
+
+DAY 2(8.12.26)
+**************
+
+
+4.leet code  -319(bulb)
+---------------------
+
+class Solution {
+    public int bulbSwitch(int n) {
+        return(int)Math.sqrt(n);
+        
+    }
+}
+__________________________________________________________________________________________________________
+
+notes
+-----
+
+Data Types 
+------------------
+In Java, the data types can be categorized into two main groups: Primitive Data Types and Reference Data Types.
+
+Primitive Data Types:
+---------------------------------
+byte:  Range: -128 to 127. Size - 1 byte. Default value is 0.
+short: Range: -32,768 to 32,767. Size - 2 bytes. Default value is 0.
+int:  Range: -2^31 to 2^31 (-2,147,483,648 to 2,147,483,647). Size - 4 bytes [214 crore, 74 laks 83 thousand 6 hundred and 47]. Default value is 0.
+long: Range: -2^63 to 2^63 (-9,223,372,036,854,775,808 to 9,223,372,036,854,775,807)  . Size 8 bytes . Default value is 0L.
+                       [Nine quintillion two hundred twenty-three quadrillion three hundred seventy-two trillion thirty-six billion eight hundred fifty-four million seven hundred seventy-five thousand eight hundred seven.]
+float:  It typically provides around 6-7 decimal digits of precision Example: 3.14f. Size - 4 bytes. Default value is 0.0f.
+double: It typically provides around 15 decimal digits of precision. Example: 3.14. Size - 8 bytes. Default value is 0.0d.
+char: 16-bit Unicode character. Size - 2 bytes.  Default value is '\u0000' (represents the null character).
+boolean: Represents true or false. Not precisely defined, but it's commonly considered to be implementation-dependent. Default value is false.
+
+Reference Data Types: [non-primitive]
+------------------------------------ 
+Class Types: Custom-defined data types using classes.
+Array Types: Arrays that can hold multiple values of the same type.
+Interface Types: Interface references.
+Enum Types: Enumeration types introduced in Java 5, used to define collections of constants. 
+_____________________________________________________________________________________________________________________________________
+
+
+5.leet code-326(power of three)
+------------------------------
+class Solution {
+    public boolean isPowerOfThree(int n) {
+        //System.out.println(1162261467%n);
+        return n>0 && 1162261467%n==0;
+        
+    }
+}
+
+___________________________________________________________________________________
+
+
+6.leet code-342(power of four)
+---------------------------
+
+class Solution {
+    public boolean isPowerOfFour(int n) {
+        return n>0 && (n&(n-1))==0 && (n&0x55555555)!=0;
+        
+    }
+}
+
+______________________________________________________________________________________________________________
+
+ex (digit)
+----------
+
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        if(n>=0 && n<10)
+        System.out.println("single digit");
+        else if(n>=10 && n<100)
+        System.out.println("double digit");
+        else if(n>=100 && n<1000)
+        System.out.println("triple  digit");
+        else if(n>=1000 && n<10000)
+        System.out.println("four digit");
+        else
+             System.out.println("out of range");
+    }
+}
+
+
+___________________________________________________________________
+ex(ascii)
+---------
+
+
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        System.out.println("enter a character: ");
+        char ch=sc.next().charAt(0);
+        int a=ch;
+        System.out.println(ch+"-Ascii is : "+a);
+    }
+}
+
+________________________________________________________________
+
+
+ex(character checking)
+----------------------
+
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        System.out.println("enter a character: ");
+        char ch=sc.next().charAt(0);
+        if(ch>=65 && ch<91)
+        System.out.println("capital lettter");
+        else if(ch>=97 && ch<123)
+        System.out.println("small  letter");
+        else if(ch>=48 && ch<58)
+        System.out.println("numeric");
+        else
+             System.out.println("extended asci");
+    }
+}
+
+__________________________________________________________________________________
+
+
+
+ex(vowel)
+---------
+
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        System.out.println("enter a character: ");
+        char ch=sc.next().charAt(0);
+        switch(ch)
+            {    
+        case 'a':
+        case 'e':
+        case 'i':
+        case 'o':
+        case 'u':
+        case 'A':
+        case 'E':
+        case 'I':
+        case 'O':
+        case 'U':
+        System.out.println(ch +  "is vowel");
+        break;
+        default:
+        System.out.println(ch +  "is not a vowel");
+                    break;
+                    
+    }
+    }
+}
+
+
+________________________________________________________________
+
+ex (seasons)
+-----------
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        System.out.println("enter a string: ");
+        String s=sc.next();
+        switch(s)
+            {    
+                case "dec", "jan", "feb":
+                    System.out.println("winter");
+                    break;
+                case"mar","apr","may","jun":
+                    System.out.println("summer ");
+                    break;
+                case"july","aug","sep":
+                    System.out.println("spring");
+                    break;
+                case"oct","nov":
+                    System.out.println("auntum");
+                    break;
+                default:
+                    System.out.println("not exist");
+                    break;
+            }
+    }
+
+}
+
+______________________________________________________________
+
+TERNARY OPERATION
+"""""""""""""""""""
+
+ex(bigger of two )
+------------------
+
+
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        System.out.println("enter a : ");
+        int a=sc.nextInt();
+        System.out.println("enter b : ");
+        int b=sc.nextInt();
+        String ans=a>b?"a is big":"b is big";
+        System.out.println("answer: "+ ans);
+        
+        
+    }
+
+}
+     
+_____________________________________________________
+
+ex(bigger of three)
+-------------------
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        System.out.println("enter a : ");
+        int a=sc.nextInt();
+        System.out.println("enter b : ");
+        int b=sc.nextInt();
+        System.out.println("enter c : ");
+        int c=sc.nextInt();
+        String ans=a>b?a>c?"a is big":"c is big":b>c?"b is big":"c is big";
+        System.out.println("answer: "+ ans);
+        
+        
+    }
+
+}
+   
+____________________________________________________________________
+
+         
+7.leet code(2119)
+------------------
+
+class Solution {
+    public boolean isSameAfterReversals(int num) {
+        return num==0||num%10!=0;
+        
+    }
+}
+
+________________________________________________________________
+
+
+8.leet code(2413)
+------------------
+
+class Solution {
+    public int smallestEvenMultiple(int n) {
+        return n%2==0?n:2*n;
+    }
+}
+
+_______________________________________________________________________
+
+
+looping example
+---------------
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        System.out.println("enter a : ");
+        int a=sc.nextInt();
+        int i=1;
+        for(;i<=a;)
+            {
+        System.out.print(i+",");
+        i++;
+            }
+    }
+}
+
+_____________________________________________________
+
+
+ex(tables)
+-----------
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        System.out.println("enter no: ");
+        int a=sc.nextInt();
+        System.out.println("enter table : ");
+        int t=sc.nextInt();
+        int i=1;
+        for(;i<=a;)
+            {
+        System.out.println(i+"*"+t+"="+(i*t));
+        i++;
+            }
+    }
+}
+           
+___________________________________________________________________
+
+
+ex(fibonacci)
+--------------
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        System.out.println("enter no: ");
+        int a=sc.nextInt();
+        int f1=1,f2=0,f3=1;
+        for(int i=1;i<=a; i++)
+            {
+                f3=f1+f2;
+                f1=f2;
+                f2=f3;
+        System.out.print(f3+"");      
+            }
+    }
+}
+
+_______________________________________________________________________
+
+
+ex(factorial)
+-----------------
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        System.out.println("enter no: ");
+        int a=sc.nextInt();
+        int fact=1;
+        for(int i=1;i<=a; i++)
+            {
+                fact=fact*i;
+            }
+        System.out.println(+fact);      
+            
+    }
+}
+
+__________________________________________________________________________________
+
+
+
+9.leetcode-509(fibnocii)
+------------------------
+
+
+class Solution {
+    public int fib(int n) {
+        if(n<=1)return n;
+        int f1=1,f2=0,f3=1;
+        for(int i=1;i<=n; i++)
+            {
+                f3=f1+f2;
+                f1=f2;
+                f2=f3;
+            }//i++
+            return f3;
+        
+    }
+}
+
+_________________________________________________________________________________________________________
+
+
+ex (amstrong number)
+---------------------
+
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        System.out.println("enter no: ");
+        int no=sc.nextInt();
+        int sum=0,a,m;
+        m=no;
+        while(no>=1)
+            {
+                a=no%10;
+                sum=sum+(a*a*a);
+                no=no/10;
+            }
+        if(sum==m)
+        System.out.println("armstrong number");      
+        else
+            System.out.println(" not armstrong number");      
+            
+    }
+}
+
+____________________________________________________________________
+
+
+10.leetcode-7(reverse an integer)
+------------------------------------
+
+class Solution {
+    public int reverse(int x) {
+        int rev=0;
+        while(x!=0)
+        {
+            int digit=x%10;
+            x=x/10;
+            if(rev>Integer.MAX_VALUE/10||rev==Integer.MAX_VALUE && digit>7)
+            return 0;
+            if(rev<Integer.MIN_VALUE/10 || rev==Integer.MIN_VALUE && digit<-8)
+            return 0;
+            rev=rev*10+digit;
+        }
+        return rev;
+    }
+}
+
+
+________________________________________________________________________
+
+
+ex(upper,lower limit)
+---------------------
+
+import java.util.Scanner;
+class Main{
+    public static void main(String[] args) {
+        int max=Integer.MAX_VALUE;
+        int min=Integer.MIN_VALUE;
+        System.out.println("range upper limit:"+max);      
+            System.out.println(" range lower limit:"+min);      
+            
+    }
+}
+
+______________________________________________________________________
+
+
+11. leet code-9(palindrome)
+--------------------------
+
+class Solution {
+    public boolean isPalindrome(int x) {
+         if(x<0||(x%10==0 && x!=0))
+         return false;
+         int rev=0;
+         while(x>rev)
+         {
+            rev=rev*10+x%10;
+            x=x/10;
+
+         }
+         return  x==rev ||x==rev/10;
+        
+    }
+}
+
+###################################################################
+
+
+
+DAY-3
+******
+https://meet.google.com/ixh-ddzh-wfz
+
+
+12. leetcode-1523(count odd number)
+-------------------------------------
+
+class Solution {
+    public int countOdds(int low, int high) {
+        return(high+1)/2-low/2;
+        
+    }
+}
+
+_________________________________________________________________________
+
+ ex-armstrong
+--------------
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+    for(int i=10;i<=10000;i++)
+{
+int temp=i,dig=0,sum=0;
+for(int j=temp;j>0;j=j/10)
+{
+dig++;
+}
+temp=i;//armstrong number logic
+for(int k=temp;k>0;k=k/10)
+{
+int digit=k%10;
+int pow=1;
+for(int m=1;m<=dig;m++)
+{
+pow=pow*digit;
+}
+sum=sum+pow;
+}
+if(sum==i)
+System.out.print(i+" ");
+}
+}
+}
+_______________________________________________________
+
+ex-unicode
+-------------
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+    for(int i=0;i<=255;i++)
+{
+    System.out.print((char)i+"");
+}
+    }
+}
+
+____________________________________________________
+
+
+ex- emoji
+-----------
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+    System.out.print("\uD83D\uDE00");
+
+    }
+}
+
+__________________________________________________________
+
+13.leet code-258(add digit)
+----------------------------
+
+class Solution {
+    public int addDigits(int num) {
+        while(num>=10)
+        {
+            int sum=0;
+            while(num>0)
+            {
+                sum=sum+(num%10);
+                num/=10;
+            }
+            num=sum;
+        }
+        return num;
+    }
+}
+
+_______________________________________________________
+
+14.(LEET CODE_50)*(power)***********               
+----------------------                                
+                                                       
+
+=======
+class Main
+{
+public static void main(String args[])
+{
+Solution s=new Solution();
+double res=s.myPow(2.10000,3);
+System.out.println(res);
+  res=s.myPow(2.00000,-2);
+System.out.println(res);
+
+}
+}
+class Solution{
+    public double myPow(double x,int n){
+        long exp=n;
+        if(exp<0)
+        {
+            x=1/x;
+            exp=-exp;
+        }
+        double res=1;
+        while(exp>0)
+            {
+                if(exp%2==1)
+                {
+                    res=res*x;
+                }
+                x*=x;
+                exp=exp/2;
+            }
+        return res;
+    }
+}
+======
+
+_____________________________________________
+
+
+15.leet code*(1342)
+--------------------
+
+class Solution {
+    public int numberOfSteps(int num) {
+        int cnt=0;
+        for(;num>0;cnt++)
+        {
+            if(num%2==0)
+            num=num/2;
+            else
+            num=num-1;
+        }
+        return cnt;
+    }
+}
+
+_______________________________________________
+
+
+16.leet code(367)(perfect square)
+-------------------------------------
+
+class Solution {
+    public boolean isPerfectSquare(int num) {
+        for(int i=1;i<=num/i;i++)
+        {
+            if(i*i==num)
+            return true;
+        }
+        return false;
+    }
+}
+
+______________________________________________________
+
+17.leetcocde-172(trailing zeroes)
+--------------------------------
+
+class Solution {
+    public int trailingZeroes(int n) {
+        int cnt=0;
+        for(int i=5;i<=n;i=i*5)
+        cnt=cnt+n/i;
+        return cnt;
+        
+    }
+}
+
+_______________________________________________________
+
+18.leet code-2520(count digiit divide by number)
+---------------------------------------------
+class Solution {
+    public int countDigits(int num) {
+       int cnt=0;
+       for(int t=num;t>0;t=t/10)
+       {
+int dig=t%10;
+if(num%dig==0)
+cnt++;
+       } 
+       return cnt;
+    }
+}
+______________________________________________________________
+
+
+ex: call by value
+-----------------
+
+class Main
+{
+public static void main(String args[]) // Entry point
+{
+Swap s=new Swap();
+int a=10;
+int b=5;
+s.method(a,b);
+System.out.println("a is : " + a);
+System.out.println("b is : " + b);
+}
+}
+ class Swap
+{
+void method(int a,int b) // Parameterized method
+{
+int temp=a;
+a=b;
+b=temp;
+}
+}
+__________________________________________________________________
+
+ex: patterns
+***************
+
+1.j value printed
+-----------------
+
+import java.util.Scanner;
+class Main
+{
+public static void main(String args[]) // Entry point
+{
+Scanner sc=new Scanner(System.in);
+    System.out.print("enter no: ");
+    int no=sc.nextInt();
+    for(int i=1;i<=no;i++)
+        {
+            for(int j=1;j<=i;j++)
+                {
+                  System.out.print(j+" ") ; 
+                }
+            System.out.println( );
+        }
+}
+        }
+
+
+
+2.i value printed(
+----------------
+
+import java.util.Scanner;
+class Main
+{
+public static void main(String args[]) // Entry point
+{
+Scanner sc=new Scanner(System.in);
+    System.out.print("enter no: ");
+    int no=sc.nextInt();
+    for(int i=1;i<=no;i++)
+        {
+            for(int j=1;j<=i;j++)
+                {
+                  System.out.print(i+" ") ; 
+                }
+            System.out.println();
+        }
+}
+        }
+
+
+
+3.*pattern
+---------
+
+import java.util.Scanner;
+class Main
+{
+public static void main(String args[]) // Entry point
+{
+Scanner sc=new Scanner(System.in);
+    System.out.print("enter no: ");
+    int no=sc.nextInt();
+    for(int i=1;i<=no;i++)
+        {
+            for(int j=1;j<=i;j++)
+                {
+                  System.out.print("* ") ; 
+                }
+            System.out.println();
+        }
+}
+        }
+
+
+4.another pattern(12345678)
+-----------------
+
+
+
+import java.util.Scanner;
+class Main
+{
+public static void main(String args[]) // Entry point
+{
+Scanner sc=new Scanner(System.in);
+    System.out.print("enter no: ");
+    int no=sc.nextInt();
+    int a=1;
+    for(int i=1;i<=no;i++)
+        {
+         {
+            for(int j=1;j<=i;j++)
+                {
+                  System.out.print(a++ +" "); 
+                }
+            System.out.println();
+        }
+        }
+}
+        }
+
+
+5.triangle
+-------
+
+
+import java.util.Scanner;
+class Main
+{
+public static void main(String args[]) // Entry point
+{
+Scanner sc=new Scanner(System.in);
+    System.out.print("enter no: ");
+    int no=sc.nextInt();
+    for(int i=1;i<=no;i++)
+        {
+         for(int s=i;s<=no;s++)
+             {
+                 System.out.print(" "); 
+             }
+            for(int j=1;j<=i;j++)
+                {
+                  System.out.print(j+ " "); 
+                }
+            System.out.println();
+        }
+        }
+}
+
+
+6.diamond pattern
+---------------
+
+import java.util.Scanner;
+class Main
+{
+public static void main(String args[]) // Entry point
+{
+Scanner sc=new Scanner(System.in);
+    System.out.print("enter no: ");
+    int no=sc.nextInt();
+    for(int i=1;i<no;i++)
+        {
+         for(int s=i;s<=no;s++)
+             {
+                 System.out.print(" "); 
+             }
+            for(int j=1;j<=i;j++)
+                {
+                  System.out.print(j+ " "); 
+                }
+            System.out.println();
+        }
+        for(int i=no;i>=1;i--)
+        {
+         for(int s=i;s<=no;s++)
+             {
+                 System.out.print(" "); 
+             }
+            for(int j=1;j<=i;j++)
+                {
+                  System.out.print(j+ " "); 
+                }
+            System.out.println();
+        }
+        }
+}
+        
+
+7.sand clock pattern
+-------------------
+
+import java.util.Scanner;
+class Main
+{
+public static void main(String args[]) // Entry point
+{
+Scanner sc=new Scanner(System.in);
+    System.out.print("enter no: ");
+    int no=sc.nextInt();
+    for(int i=no;i>1;i--)
+        {
+         for(int s=i;s<=no;s++)
+             {
+                 System.out.print(" "); 
+             }
+            for(int j=1;j<=i;j++)
+                {
+                  System.out.print(j+ " "); 
+                }
+            System.out.println();
+        }
+    for(int i=1;i<=no;i++)
+        {
+         for(int s=i;s<=no;s++)
+             {
+                 System.out.print(" "); 
+             }
+            for(int j=1;j<=i;j++)
+                {
+                  System.out.print(j+ " "); 
+                }
+            System.out.println();
+        }
+        
+        }
+}
+
+enter no: 6
+ 1 2 3 4 5 6 
+  1 2 3 4 5 
+   1 2 3 4 
+    1 2 3 
+     1 2 
+      1 
+     1 2 
+    1 2 3 
+   1 2 3 4 
+  1 2 3 4 5 
+ 1 2 3 4 5 6 
+
+___________________________________________________________________
+
+
+
+
+
+
+
